@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" fill="none">
+  <!-- Variante de aviso del favicon (AC-95): el mismo logo con un punto rojo de notificación. -->
+  <circle cx="50" cy="50" r="33" fill="#f97316" fill-opacity="0.15" stroke="#f97316" stroke-width="12"/>
+  <path d="M75 75 L103 103" stroke="#f97316" stroke-width="16" stroke-linecap="round"/>
+  <circle cx="92" cy="28" r="20" fill="#ef4444" stroke="#ffffff" stroke-width="5"/>
+</svg>
