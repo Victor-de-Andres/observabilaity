@@ -609,16 +609,6 @@ a {
   text-underline-offset: 2px;
 }
 
-// Los web components de Lucia heredan la paleta por sus variables `--neutral*`:
-// `--neutral4` es el texto de las opciones no elegidas y debe cumplir AA. La opción elegida se
-// pinta con fondo blanco fijo dentro del componente, así que su texto (`--neutral8`) tiene que
-// ser oscuro también en el tema oscuro.
-lucia--togglebuttons {
-  --neutral1: var(--bg-canvas);
-  --neutral4: var(--text-muted);
-  --neutral8: #111827;
-}
-
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

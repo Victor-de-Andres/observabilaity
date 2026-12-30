@@ -102,7 +102,9 @@
               }
             </div>
           } @else {
-            <lucia--info data-testid="tokens-unavailable" [infoMessage]="transcriptUnavailable"></lucia--info>
+            <div hlmAlert role="note" data-testid="tokens-unavailable">
+              <p hlmAlertDescription>{{ transcriptUnavailable }}</p>
+            </div>
           }
           <h3 class="section-title">Actividad</h3>
           <app-activity-lanes [events]="s.events" [turns]="d.turns" [subagents]="d.subagents" [end]="lanesEnd()" />

@@ -15,7 +15,9 @@
     data-testid="download-dialog"
   >
     <div class="modal-close" data-testid="download-close">
-      <lucia--button [button]="closeButton" aria-label="Cerrar" (callback)="onCloseButtonClick()"></lucia--button>
+      <button hlmBtn type="button" variant="ghost" size="icon" aria-label="Cerrar" (click)="close()">
+        <span aria-hidden="true">✕</span>
+      </button>
     </div>
 
     <div class="modal-content">

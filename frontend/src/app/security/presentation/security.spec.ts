@@ -91,20 +91,20 @@ describe('AC-66, AC-67: SecurityPage', () => {
 
     it('cambiar de pestaña actualiza la URL y quita los filtros de la otra', async () => {
       const harness = await render('/seguridad?severidad=alta&proyecto=demo&sesion=s1');
-      const tabs = el(harness).querySelector('[data-testid="security-tabs"] lucia--togglebuttons')!;
-      tabs.dispatchEvent(new CustomEvent('callback', { detail: { value: 1 } }));
+      const tabs = el(harness).querySelectorAll<HTMLButtonElement>('[data-testid="security-tabs"] button');
+      tabs[1]!.click();
       await harness.fixture.whenStable();
       expect(url(harness)).toBe('/seguridad?pestana=enmascarado');
     });
 
     it('cambiar el periodo lo refleja en la URL (el de por defecto no se escribe)', async () => {
       const harness = await render();
-      const range = el(harness).querySelector('[data-testid="range-filter"] lucia--togglebuttons')!;
-      range.dispatchEvent(new CustomEvent('callback', { detail: { value: 3 } }));
+      const range = el(harness).querySelectorAll<HTMLButtonElement>('[data-testid="range-filter"] button');
+      range[3]!.click();
       await harness.fixture.whenStable();
       expect(url(harness)).toBe('/seguridad?periodo=todo');
       expect(queries.at(-1)!.windowMs).toBeUndefined();
-      range.dispatchEvent(new CustomEvent('callback', { detail: { value: 2 } }));
+      range[2]!.click();
       await harness.fixture.whenStable();
       expect(url(harness)).toBe('/seguridad');
     });

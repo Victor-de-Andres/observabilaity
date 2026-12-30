@@ -14,7 +14,6 @@ import {
   WatchSkillInvocations,
 } from '../../skills/application/watch-skill-invocations';
 import { SkillInvocationQuery } from '../../skills/models/skill-invocation';
-import { ToggleOptions } from '../../shared/lucia';
 import { INITIAL_MCP, McpState, WatchMcpInvocations } from '../../mcp/application/watch-mcp-invocations';
 import { McpQuery } from '../../mcp/models/mcp';
 import { cache } from '../../usage/testing/usage-fixtures';
@@ -428,10 +427,8 @@ describe('AC-19, AC-31, AC-43: SessionDetailPage', () => {
       skillInvocation({ id: 'i1', skill: 'commit', invoker: 'user', turn: 1, args: null }),
     ];
     const rows = (harness: RouterTestingHarness) => [...el(harness).querySelectorAll('[data-testid="skill-invocation"]')];
-    // Las pestañas son un `<lucia--togglebuttons>`: sus textos van en la propiedad, no en el DOM.
     const tabTexts = (harness: RouterTestingHarness) =>
-      (el(harness).querySelector('[data-testid="detail-tabs"] lucia--togglebuttons') as unknown as { toogleOptions: ToggleOptions })
-        .toogleOptions.options.map((o) => o.text);
+      [...el(harness).querySelectorAll('[data-testid="detail-tabs"] button')].map((b) => text(b));
 
     beforeEach(() => {
       state$.next(withData());

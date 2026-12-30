@@ -156,7 +156,7 @@ Hoy, para comparar una cifra de las fichas (p. ej. el Coste estimado) entre Dire
 - **Del desglose al filtro**: pulsar un Directorio del modal cierra el modal y aplica ese filtro de Directorio en el board. El board no filtra por modelo, así que las filas de modelo no son pulsables (el filtro por modelo queda fuera de este punto).
 - **Accesibilidad**: la ficha se activa también con teclado (Enter / Espacio), el modal se cierra con `Esc`, con el botón de cerrar y pulsando fuera, y devuelve el foco a la ficha.
 - **Datos**: `/api/v1/metrics` acepta `directory` y, solo con `breakdown=true` (mientras el modal está abierto), añade un `breakdown` con `by_directory` y `by_model`, cada fila con las mismas cifras que el total. Las fichas no pagan el coste de situar cada Evento en su modelo. El modal se refresca como las fichas.
-- **UI**: modal con el patrón de la skill `angular-modal` (botón de cerrar `@lucia/button`) y tabla HTML semántica con cabeceras ordenables, como el resto de tablas de agregados (`@lucia/table` no se usa, `spec/design.md` §9). La pestaña se abre en la última vista usada, guardada en el navegador (no en la URL).
+- **UI**: modal con el patrón de la skill `angular-modal` (botón de cerrar `hlmBtn` de spartan/ui) y tabla HTML semántica con cabeceras ordenables, como el resto de tablas de agregados. La pestaña se abre en la última vista usada, guardada en el navegador (no en la URL).
 
 ### 1.9 Observador de servidores MCP
 
@@ -180,7 +180,7 @@ Hoy las herramientas de los servidores MCP llegan como cualquier otra (`tool.pre
 El 1.7 muestra cada Subagente, pero no deja ver cómo trabaja un Tipo de Subagente concreto: quién lo lanza, qué herramientas, skills y Servidores MCP usa, cómo acaban sus Lanzamientos y cuánto cuesta frente a los demás. Datos reales de partida: el `tool_input` de `Agent` trae `subagent_type`, `description`, `prompt` y `run_in_background`; el `.meta.json` del Transcript trae `agentType`, `toolUseId`, `spawnDepth` y `requestShape`; los Tipos que aparecen son integrados (`Explore`, `general-purpose`) y del Proyecto (`security-gate`, `code-quality-gate`). En Claude Code un Subagente no puede lanzar otros Subagentes (todos los `.meta.json` tienen `spawnDepth: 1`): solo lanza el agente principal.
 
 - **Perfil de cada Tipo de Subagente**, derivado en el servidor al consultar a partir del ciclo de vida del 1.7, sin Tipo de evento nuevo ni cambios en el Adaptador:
-  - **Uso**: Lanzamientos por día en el periodo (barras verticales con `@lucia/element-bars`, skill `ui-lucia-module-bars`), en marcha, en primer plano frente a segundo plano (`run_in_background`), Sesiones y Proyectos en que se usa;
+  - **Uso**: Lanzamientos por día en el periodo (barras verticales con el Chart de spartan/ui), en marcha, en primer plano frente a segundo plano (`run_in_background`), Sesiones y Proyectos en que se usa;
   - **Coste y tiempo**: duración mediana y p95, tokens y Coste estimado (total y por Lanzamiento) y modelos con que responde, leídos de los Transcripts de sus Subagentes;
   - **Cada Lanzamiento**: estado **terminado**, **sin respuesta** (sin `subagent.stopped` en una Sesión Cerrada o Huérfana, o cuando el Turno de su Sesión ya terminó) o **en marcha**; cuántas herramientas fallaron y cuántos Bloqueos tuvo (un contador, no un estado: un agente que encuentra tests en rojo hace bien su trabajo aunque falle un `Bash`); y su respuesta final resumida si el Transcript está disponible;
   - **Qué hace**: herramientas que invoca (llamadas, con error y Bloqueos por herramienta), skills que carga (1.6), Servidores MCP que usa (1.9) y Ejecuciones de tests que lanza con su resultado (1.5).
@@ -218,7 +218,7 @@ Observabilaity enseña qué hizo cada agente, pero no deja apuntar si lo hizo bi
   - **Etiquetas** libres: se crean al escribirlas, con autocompletado de las ya usadas y, de sugerencia inicial, `bug-fix`, `hallucination`, `prompt-breakdown` y `refactor`. Minúsculas y con guiones, para que `Bug fix` y `bug-fix` no cuenten como dos;
   - **Nota**: texto libre que explica el porqué ("inventó un endpoint que no existe", "resolvió el AC-28 a la primera").
 - **Identidad del objeto evaluado**: la Sesión por su `session_id`, el Subagente por su `subagent_id` y el Turno por el id de su Evento `prompt.submitted`, porque el Turno se deriva y no tiene id propio.
-- **Dónde se evalúa**, siempre con los mismos controles (pulgar arriba / pulgar abajo, etiquetas como chips `@lucia/filterchip` y campo de nota):
+- **Dónde se evalúa**, siempre con los mismos controles (pulgar arriba / pulgar abajo, etiquetas como chips (Badge de spartan/ui) y campo de nota):
   - en la cabecera del detalle de Sesión, la Sesión;
   - en la pestaña *Línea de tiempo*, cada Turno;
   - en la pestaña *Subagentes*, cada Subagente.

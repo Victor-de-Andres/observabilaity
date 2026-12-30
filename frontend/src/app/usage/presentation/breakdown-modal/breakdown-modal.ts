@@ -1,5 +1,4 @@
 import {
-  CUSTOM_ELEMENTS_SCHEMA,
   ChangeDetectionStrategy,
   Component,
   ElementRef,
@@ -12,7 +11,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
-import '@lucia/button';
+import { HlmButtonImports } from '@spartan-ng/helm/button';
 import { of, switchMap } from 'rxjs';
 import { formatInteger, plural, tailPath } from '../../../shared/format';
 import { ModelBadge } from '../../../shared/ui/model-badge/model-badge';
@@ -48,11 +47,10 @@ function saveView(view: BreakdownView): void {
 /** Desglose de una ficha del board por Directorio y por modelo, en una pantalla modal (AC-39, AC-40). */
 @Component({
   selector: 'app-breakdown-modal',
-  imports: [ModelBadge, ToggleGroup],
+  imports: [HlmButtonImports, ModelBadge, ToggleGroup],
   templateUrl: './breakdown-modal.html',
   styleUrl: './breakdown-modal.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })
 export class BreakdownModal {
   readonly isOpen = input(false);
@@ -66,9 +64,6 @@ export class BreakdownModal {
   readonly directory = input<string | null>(null);
   readonly closed = output<void>();
   readonly directorySelected = output<string>();
-
-  /** Botón de cerrar solo-icono: la fuente `ico_TTech` no viene en el tarball, así que el aspa va como texto. */
-  protected readonly closeButton = { text: '✕', typeButton: 'secondary', icon: '', position: 'after', disabled: false };
 
   private readonly watch = inject(WatchUsageMetrics);
   private readonly window = viewChild<ElementRef<HTMLElement>>('window');
@@ -173,10 +168,6 @@ export class BreakdownModal {
 
   close(): void {
     this.closed.emit();
-  }
-
-  protected onCloseButtonClick(): void {
-    this.close();
   }
 
   /** Solo cierra un clic en la capa, no uno dentro de la ventana. */

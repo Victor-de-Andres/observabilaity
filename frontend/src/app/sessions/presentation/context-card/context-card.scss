@@ -51,3 +51,7 @@
   background: var(--level);
   transition: width var(--dur-base) var(--ease);
 }
+
+[data-slot='alert'] {
+  margin-top: var(--space-2);
+}

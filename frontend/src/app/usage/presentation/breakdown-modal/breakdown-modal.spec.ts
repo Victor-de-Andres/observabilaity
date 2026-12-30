@@ -30,11 +30,9 @@ describe('AC-39, AC-40: BreakdownModal', () => {
   const el = (fixture: { nativeElement: unknown }) => fixture.nativeElement as HTMLElement;
   const rows = (fixture: { nativeElement: unknown }) => [...el(fixture).querySelectorAll('[data-testid="breakdown-row"]')];
   const views = (fixture: { nativeElement: unknown }) =>
-    el(fixture).querySelector('[data-testid="breakdown-views"] lucia--togglebuttons') as unknown as HTMLElement & {
-      toogleOptions: { defaultSelectedOption: number };
-    };
+    el(fixture).querySelectorAll<HTMLButtonElement>('[data-testid="breakdown-views"] button');
   const pickView = async (fixture: Awaited<ReturnType<typeof render>>, index: number) => {
-    views(fixture).dispatchEvent(new CustomEvent('callback', { detail: { value: index } }));
+    views(fixture)[index]!.click();
     await fixture.whenStable();
   };
 
@@ -124,7 +122,7 @@ describe('AC-39, AC-40: BreakdownModal', () => {
 
     TestBed.resetTestingModule();
     const reopened = await render('working');
-    expect(views(reopened).toogleOptions.defaultSelectedOption).toBe(1);
+    expect(views(reopened)[1]!.getAttribute('aria-pressed')).toBe('true');
   });
 
   it('en el coste por modelo muestra la Tarifa y el desglose, y avisa de lo que falta', async () => {
@@ -162,7 +160,7 @@ describe('AC-39, AC-40: BreakdownModal', () => {
 
     // El foco está en la ventana: `Esc` sube hasta la capa.
     el(fixture).querySelector('[data-testid="breakdown-modal"]')!.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
-    el(fixture).querySelector('[data-testid="breakdown-close"] lucia--button')!.dispatchEvent(new CustomEvent('callback', { detail: 'click' }));
+    el(fixture).querySelector<HTMLButtonElement>('[data-testid="breakdown-close"] button')!.click();
     (el(fixture).querySelector('[data-testid="breakdown-overlay"]') as HTMLElement).click();
     (el(fixture).querySelector('[data-testid="breakdown-modal"]') as HTMLElement).click();
 

@@ -1,5 +1,5 @@
-import { CUSTOM_ELEMENTS_SCHEMA, ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
-import '@lucia/info';
+import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { HlmAlertImports } from '@spartan-ng/helm/alert';
 import { formatCompact, formatPercent } from '../../../shared/format';
 import { ModelBadge } from '../../../shared/ui/model-badge/model-badge';
 import { SessionDetail } from '../../models/session';
@@ -17,7 +17,7 @@ export const TRANSCRIPT_UNAVAILABLE = 'Transcript no disponible: el modelo, los 
 /** Tarjeta de ventana de contexto (spec/design.md §5.10). */
 @Component({
   selector: 'app-context-card',
-  imports: [ModelBadge],
+  imports: [HlmAlertImports, ModelBadge],
   template: `
     <article class="kpi context" data-testid="context-card" [attr.data-level]="level()">
       <h3 class="overline">Ventana de contexto</h3>
@@ -31,7 +31,9 @@ export const TRANSCRIPT_UNAVAILABLE = 'Transcript no disponible: el modelo, los 
         </div>
         <p class="kpi__detail">Estimado a partir del Transcript</p>
       } @else if (!transcriptAvailable()) {
-        <lucia--info data-testid="transcript-unavailable" [infoMessage]="unavailable"></lucia--info>
+        <div hlmAlert role="note" data-testid="transcript-unavailable">
+          <p hlmAlertDescription>{{ unavailable }}</p>
+        </div>
       } @else {
         <p class="kpi__detail">El Transcript aún no tiene respuestas del modelo.</p>
       }
@@ -39,7 +41,6 @@ export const TRANSCRIPT_UNAVAILABLE = 'Transcript no disponible: el modelo, los 
   `,
   styleUrl: './context-card.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })
 export class ContextCard {
   readonly context = input.required<SessionDetail['context']>();

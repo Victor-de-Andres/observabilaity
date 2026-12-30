@@ -1,5 +1,4 @@
 import {
-  CUSTOM_ELEMENTS_SCHEMA,
   ChangeDetectionStrategy,
   Component,
   DestroyRef,
@@ -13,7 +12,7 @@ import {
   untracked,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import '@lucia/filterchip';
+import { HlmBadgeImports } from '@spartan-ng/helm/badge';
 import { Subject } from 'rxjs';
 import { EvaluationTags } from '../../application/evaluation-tags';
 import { EvaluationDraft, SaveEvaluation } from '../../application/save-evaluation';
@@ -55,10 +54,10 @@ let nextId = 0;
  */
 @Component({
   selector: 'app-evaluation-controls',
+  imports: [HlmBadgeImports],
   templateUrl: './evaluation-controls.html',
   styleUrl: './evaluation-controls.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })
 export class EvaluationControls implements OnInit {
   readonly objectType = input.required<EvaluationObjectType>();
@@ -82,8 +81,6 @@ export class EvaluationControls implements OnInit {
   protected readonly tagOptions = this.tagBook.options;
   protected readonly datalistId = `evaluation-tags-${this.uid}`;
   protected readonly statusLabels = STATUS_LABELS;
-  /** Chips de `@lucia/filterchip`; la X va aparte porque su fuente de iconos no viene en el tarball. */
-  protected readonly chips = computed(() => this.tags().map((text) => ({ text, deleteIcon: false, background: '', textColor: '' })));
 
   private initialized = false;
   /** Lo último que se pidió guardar, para no guardar de nuevo al salir de un campo sin cambios. */

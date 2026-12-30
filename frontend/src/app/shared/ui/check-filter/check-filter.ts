@@ -1,9 +1,8 @@
 import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
 
 /**
- * Casilla de filtro nativa, como `app-select-filter`: `@lucia/checkbox` pinta
- * un grupo de opciones con su propio título, no una casilla suelta dentro de
- * una barra de filtros.
+ * Casilla de filtro nativa, como `app-select-filter`: una casilla suelta dentro
+ * de una barra de filtros.
  */
 @Component({
   selector: 'app-check-filter',

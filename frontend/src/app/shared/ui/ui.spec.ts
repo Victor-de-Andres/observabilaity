@@ -1,6 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { modelSeries, shortModel, ModelBadge } from './model-badge/model-badge';
 import { SelectFilter } from './select-filter/select-filter';
+import { BarsChart } from './bars-chart/bars-chart';
 import { StateDot } from './state-dot/state-dot';
 import { ToggleGroup } from './toggle-group/toggle-group';
 import { CheckFilter } from './check-filter/check-filter';
@@ -40,29 +41,73 @@ describe('AC-16: ModelBadge', () => {
     expect(modelSeries(model)).toBe(series);
   });
 
-  it('pasa el texto y el color al smallchip de Lucia', async () => {
+  it('pinta el texto corto sobre el color de la serie, con el modelo completo en el título', async () => {
     const fixture = await create(ModelBadge, { model: 'claude-opus-5-5' });
-    const chip = (fixture.nativeElement as HTMLElement).querySelector('lucia--smallchip') as HTMLElement & {
-      smallChip: unknown;
-    };
-    expect(chip.smallChip).toStrictEqual({ text: 'opus-5.5', background: 'var(--series-1)' });
+    const badge = (fixture.nativeElement as HTMLElement).querySelector('[data-slot="badge"]') as HTMLElement;
+    expect(badge.textContent).toBe('opus-5.5');
+    expect(badge.style.background).toBe('var(--series-1)');
+    expect(badge.title).toBe('claude-opus-5-5');
   });
 });
 
 describe('AC-16, AC-17: ToggleGroup', () => {
-  it('reparte el ancho por opción y emite el índice elegido en Lucia', async () => {
+  const buttons = (fixture: { nativeElement: unknown }) => [...(fixture.nativeElement as HTMLElement).querySelectorAll('button')];
+  const pressed = (fixture: { nativeElement: unknown }) => buttons(fixture).map((b) => b.getAttribute('aria-pressed'));
+
+  it('marca la opción elegida y emite el índice de la que se pulsa', async () => {
     const fixture = await create(ToggleGroup, { label: 'Estado', labels: ['A', 'B', 'C'], selectedIndex: 1, optionWidth: 80 });
     const emitted: number[] = [];
     fixture.componentInstance.selected.subscribe((i) => emitted.push(i));
-    const toggle = (fixture.nativeElement as HTMLElement).querySelector('lucia--togglebuttons') as HTMLElement & {
-      toogleOptions: { defaultSelectedOption: number };
-    };
 
-    expect(toggle.style.width).toBe('240px');
-    expect(toggle.toogleOptions.defaultSelectedOption).toBe(1);
+    expect((fixture.nativeElement as HTMLElement).querySelector('[role="group"]')?.getAttribute('aria-label')).toBe('Estado');
+    expect(buttons(fixture).map((b) => b.textContent)).toStrictEqual(['A', 'B', 'C']);
+    expect(buttons(fixture)[0]!.style.minWidth).toBe('80px');
+    expect(pressed(fixture)).toStrictEqual(['false', 'true', 'false']);
 
-    toggle.dispatchEvent(new CustomEvent('callback', { detail: { value: 2 } }));
+    buttons(fixture)[2]!.click();
+    await fixture.whenStable();
     expect(emitted).toStrictEqual([2]);
+    expect(pressed(fixture)).toStrictEqual(['false', 'false', 'true']);
+  });
+
+  it('pulsar la opción ya elegida no la quita ni emite', async () => {
+    const fixture = await create(ToggleGroup, { label: 'Estado', labels: ['A', 'B'], selectedIndex: 0 });
+    const emitted: number[] = [];
+    fixture.componentInstance.selected.subscribe((i) => emitted.push(i));
+
+    buttons(fixture)[0]!.click();
+    await fixture.whenStable();
+    expect(emitted).toStrictEqual([]);
+    expect(pressed(fixture)).toStrictEqual(['true', 'false']);
+  });
+
+  it('sin índice válido marca la primera opción', async () => {
+    const fixture = await create(ToggleGroup, { label: 'Estado', labels: ['A', 'B'], selectedIndex: -1 });
+    expect(pressed(fixture)).toStrictEqual(['true', 'false']);
+  });
+});
+
+describe('AC-48: BarsChart', () => {
+  it('dibuja una barra por dato, con su descripción accesible', async () => {
+    const data = [
+      { label: '1/9', value: 2 },
+      { label: '2/9', value: 5 },
+    ];
+    const fixture = await create(BarsChart, { data, ariaLabel: 'Lanzamientos por día' });
+    const svg = (fixture.nativeElement as HTMLElement).querySelector('svg[role="img"]')!;
+    expect(svg.getAttribute('aria-label')).toBe('Lanzamientos por día');
+    expect(svg.querySelectorAll('[fill="var(--primary)"]')).toHaveLength(2);
+    expect(svg.textContent).toContain('1/9');
+  });
+
+  it('con valores pequeños el eje no enseña decimales', async () => {
+    const fixture = await create(BarsChart, { data: [{ label: 'hoy', value: 1 }] });
+    expect((fixture.nativeElement as HTMLElement).querySelector('svg')!.textContent).not.toMatch(/\d[.,]\d/);
+  });
+
+  it('sin datos no dibuja nada', async () => {
+    const fixture = await create(BarsChart, { data: [] });
+    expect((fixture.nativeElement as HTMLElement).querySelector('svg')).toBeNull();
   });
 });
 

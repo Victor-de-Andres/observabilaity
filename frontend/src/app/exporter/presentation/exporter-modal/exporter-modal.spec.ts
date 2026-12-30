@@ -65,7 +65,7 @@ describe('AC-53: ExporterModal', () => {
     el(fixture).querySelector('[data-testid="exporter-overlay"]')!.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
     expect(closed).toHaveBeenCalledTimes(1);
 
-    el(fixture).querySelector('lucia--button')!.dispatchEvent(new CustomEvent('callback'));
+    el(fixture).querySelector<HTMLButtonElement>('[data-testid="exporter-close"] button')!.click();
     expect(closed).toHaveBeenCalledTimes(2);
 
     (el(fixture).querySelector('[data-testid="exporter-modal"]') as HTMLElement).click();

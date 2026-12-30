@@ -1,5 +1,4 @@
 import {
-  CUSTOM_ELEMENTS_SCHEMA,
   ChangeDetectionStrategy,
   Component,
   ElementRef,
@@ -10,7 +9,7 @@ import {
 } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
-import '@lucia/button';
+import { HlmButtonImports } from '@spartan-ng/helm/button';
 import { formatInteger } from '../../../shared/format';
 import { ExportState, ExporterStatus } from '../../models/exporter';
 
@@ -23,19 +22,16 @@ export const STATE_LABELS: Record<ExportState, string> = {
 /** Estado de la Exportación OTLP y sus últimos Turnos, en una pantalla modal (AC-53). */
 @Component({
   selector: 'app-exporter-modal',
-  imports: [DatePipe, RouterLink],
+  imports: [DatePipe, HlmButtonImports, RouterLink],
   templateUrl: './exporter-modal.html',
   styleUrl: './exporter-modal.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })
 export class ExporterModal {
   readonly isOpen = input(false);
   readonly status = input.required<ExporterStatus>();
   readonly closed = output<void>();
 
-  /** Botón de cerrar solo-icono: la fuente `ico_TTech` no viene en el tarball, así que el aspa va como texto. */
-  protected readonly closeButton = { text: '✕', typeButton: 'secondary', icon: '', position: 'after', disabled: false };
   protected readonly stateLabels = STATE_LABELS;
   protected readonly formatInteger = formatInteger;
   private readonly window = viewChild<ElementRef<HTMLElement>>('window');
@@ -49,10 +45,6 @@ export class ExporterModal {
 
   close(): void {
     this.closed.emit();
-  }
-
-  protected onCloseButtonClick(): void {
-    this.close();
   }
 
   /** Solo cierra un clic en la capa, no uno dentro de la ventana. */

@@ -1,6 +1,5 @@
 import { DatePipe } from '@angular/common';
 import {
-  CUSTOM_ELEMENTS_SCHEMA,
   ChangeDetectionStrategy,
   Component,
   computed,
@@ -10,7 +9,7 @@ import {
 } from '@angular/core';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink, convertToParamMap } from '@angular/router';
-import '@lucia/info';
+import { HlmAlertImports } from '@spartan-ng/helm/alert';
 import { map, switchMap, timer } from 'rxjs';
 import { DownloadDialog } from '../../../downloads/presentation/download-dialog/download-dialog';
 import { EventRows } from '../../../events/presentation/event-rows/event-rows';
@@ -159,11 +158,11 @@ export function tokenCards(
     SessionMcp,
     EvaluationControls,
     DownloadDialog,
+    HlmAlertImports,
   ],
   templateUrl: './session-detail.html',
   styleUrl: './session-detail.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })
 export class SessionDetailPage {
   /** Parámetro `:id` de la ruta (`withComponentInputBinding`). */

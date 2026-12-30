@@ -38,12 +38,9 @@ describe('AC-19: ContextCard', () => {
     expect(card.dataset['level']).toBe('ok');
   });
 
-  it('sin Transcript lo avisa con @lucia/info', async () => {
+  it('sin Transcript lo avisa', async () => {
     const fixture = await create(ContextCard, { context: null, transcriptAvailable: false });
-    const info = (fixture.nativeElement as HTMLElement).querySelector('[data-testid="transcript-unavailable"]') as HTMLElement & {
-      infoMessage: string;
-    };
-    expect(info.infoMessage).toBe(TRANSCRIPT_UNAVAILABLE);
+    expect(text((fixture.nativeElement as HTMLElement).querySelector('[data-testid="transcript-unavailable"]'))).toBe(TRANSCRIPT_UNAVAILABLE);
   });
 });
 

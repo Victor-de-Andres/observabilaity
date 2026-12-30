@@ -6,6 +6,7 @@
 .claude
 .vscode
 CLAUDE.md
+.harness
 
 # Frontend
 
@@ -17,18 +18,6 @@ frontend/reports
 frontend/test-results
 frontend/playwright-report
 frontend/.stryker-tmp
-customWebComponent/*
-!customWebComponent/lucia-button-0.3.1.tgz
-!customWebComponent/lucia-core-d3element-0.2.0.tgz
-!customWebComponent/lucia-core-d3style-0.2.0.tgz
-!customWebComponent/lucia-core-pallete-0.1.0.tgz
-!customWebComponent/lucia-core-scales-0.2.1.tgz
-!customWebComponent/lucia-element-bars-0.2.2.tgz
-!customWebComponent/lucia-filterchip-0.1.1.tgz
-!customWebComponent/lucia-info-0.2.0.tgz
-!customWebComponent/lucia-smallchip-0.1.2.tgz
-!customWebComponent/lucia-togglebuttons-0.2.0.tgz
-!customWebComponent/lucia-utils-1.0.0.tgz
 
 # Backend
 backend-api/.import_linter_cache

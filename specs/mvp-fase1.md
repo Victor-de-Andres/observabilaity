@@ -8,7 +8,7 @@ Decisiones tomadas en el grilling sobre `spec/roadmap.md` §1. Vocabulario en `C
 - Backend Node.js + TypeScript + Fastify (`@fastify/websocket`, validación por JSON Schema) con SQLite (`better-sqlite3`) — ADR-0001.
 - Web **desktop-first**, adaptable a pantallas pequeñas.
 - Desarrollo exclusivamente con Docker Compose desde el primer commit (`docker compose up` levanta backend, frontend con hot-reload y el volumen de SQLite).
-- UI con los web components `@lucia/*` (tarballs versionados en `customWebComponent/`).
+- UI con los componentes de spartan/ui (shadcn/ui para Angular), copiados en `frontend/src/ui/` (ADR-0014).
 - Monousuario, local, sin autenticación; puertos publicados solo en `127.0.0.1`.
 - Puertos: backend `4000` (HTTP y WebSocket en `/ws`, mismo puerto), frontend `4200`.
 
@@ -196,7 +196,7 @@ El modelo no forma parte del Evento: se obtiene del Transcript.
 
 ## Orden de entrega (rebanadas verticales)
 
-1. Esquema de Evento + hook + ingesta HTTP + SQLite + WebSocket + lista cruda de Eventos en la UI (tabla HTML semántica; `@lucia/*` entra con el board de la rebanada 2). **Hecha.**
+1. Esquema de Evento + hook + ingesta HTTP + SQLite + WebSocket + lista cruda de Eventos en la UI (tabla HTML semántica; los componentes de UI entran con el board de la rebanada 2). **Hecha.**
 1b. Fichas de uso del periodo del board (inicialmente del día): Actividad de la Sesión (Trabajando / En pausa), Subagentes en marcha, Huérfanas, actividad, Uso de tokens y Coste estimado leídos de los Transcripts — AC-11, AC-12, AC-13; ADR-0005. **Hecha.**
 2. Board de Sesiones, filtros y Estados de la Sesión; lista de Eventos filtrable y expandible en `/eventos` — AC-14 a AC-17. **Hecha.**
 3. Panel de detalle de Sesión (modelo, tokens, % contexto, línea de tiempo, prompts, duraciones) — AC-18, AC-19. **Hecha.**

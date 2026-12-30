@@ -1,6 +1,5 @@
-import { CUSTOM_ELEMENTS_SCHEMA, ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
-import '@lucia/smallchip';
-import { SmallChip } from '../../lucia';
+import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { HlmBadgeImports } from '@spartan-ng/helm/badge';
 
 /** Serie de color por familia de modelo (spec/design.md §3.4): un modelo tiene siempre el mismo color. */
 export function modelSeries(model: string): string {
@@ -17,23 +16,25 @@ export function shortModel(model: string): string {
   return withoutVendor.replace(/-(\d+)-(\d+)$/, '-$1.$2');
 }
 
-/** Badge de modelo (§5.4) sobre `@lucia/smallchip`. */
+/** Badge de modelo (§5.4) sobre el Badge de spartan/ui. */
 @Component({
   selector: 'app-model-badge',
-  template: `<lucia--smallchip [smallChip]="chip()" [attr.title]="model()"></lucia--smallchip>`,
+  imports: [HlmBadgeImports],
+  template: `<span hlmBadge [style.background]="series()" [attr.title]="model()">{{ text() }}</span>`,
   styles: `
     :host {
       display: inline-flex;
       font-family: var(--font-mono);
     }
+    /* Las series son oscuras en el tema claro y claras en el oscuro: el lienzo siempre contrasta. */
+    span {
+      color: var(--bg-canvas);
+    }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })
 export class ModelBadge {
   readonly model = input.required<string>();
-  protected readonly chip = computed<SmallChip>(() => ({
-    text: shortModel(this.model()),
-    background: modelSeries(this.model()),
-  }));
+  protected readonly text = computed(() => shortModel(this.model()));
+  protected readonly series = computed(() => modelSeries(this.model()));
 }

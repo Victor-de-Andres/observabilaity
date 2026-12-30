@@ -45,9 +45,9 @@ export class AgentProfilePage {
     initialValue: INITIAL_PROFILE,
   });
 
-  /** Lanzamientos por día local, para `@lucia/element-bars` (AC-48). */
-  protected readonly perDay$ = toObservable(
-    computed((): readonly BarDatum[] => launchesByDay(this.state().profile?.launches ?? [], new Date(), this.range().ms)),
+  /** Lanzamientos por día local (AC-48). */
+  protected readonly perDay = computed((): readonly BarDatum[] =>
+    launchesByDay(this.state().profile?.launches ?? [], new Date(), this.range().ms),
   );
 
   protected readonly statusLabels = STATUS_LABELS;

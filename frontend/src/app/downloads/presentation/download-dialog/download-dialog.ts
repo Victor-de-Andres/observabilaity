@@ -1,6 +1,5 @@
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import {
-  CUSTOM_ELEMENTS_SCHEMA,
   ChangeDetectionStrategy,
   Component,
   ElementRef,
@@ -14,7 +13,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { switchMap } from 'rxjs';
-import '@lucia/button';
+import { HlmButtonImports } from '@spartan-ng/helm/button';
 import { formatInteger } from '../../../shared/format';
 import { LOADING_PREVIEW, PreviewDownload } from '../../application/preview-download';
 import { DownloadTarget } from '../../models/download';
@@ -26,10 +25,10 @@ import { DownloadTarget } from '../../models/download';
  */
 @Component({
   selector: 'app-download-dialog',
+  imports: [HlmButtonImports],
   templateUrl: './download-dialog.html',
   styleUrl: './download-dialog.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  schemas: [CUSTOM_ELEMENTS_SCHEMA],
   host: { '(document:focusin)': 'keepFocusInside($event)' },
 })
 export class DownloadDialog {
@@ -39,7 +38,6 @@ export class DownloadDialog {
   private readonly preview = inject(PreviewDownload);
   private readonly window = viewChild.required<ElementRef<HTMLElement>>('window');
 
-  protected readonly closeButton = { text: '✕', typeButton: 'secondary', icon: '', position: 'after', disabled: false };
   protected readonly formatInteger = formatInteger;
   protected readonly includeContent = signal(false);
   private readonly attempt = signal(0);
@@ -75,10 +73,6 @@ export class DownloadDialog {
 
   close(): void {
     this.closed.emit();
-  }
-
-  protected onCloseButtonClick(): void {
-    this.close();
   }
 
   protected onContentChange(event: Event): void {

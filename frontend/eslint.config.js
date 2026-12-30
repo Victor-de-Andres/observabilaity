@@ -48,6 +48,14 @@ module.exports = tseslint.config(
       ],
     },
   },
+  {
+    // Componentes de spartan/ui generados por su CLI: conservan sus selectores `hlm`.
+    files: ['src/ui/**/*.ts'],
+    rules: {
+      '@angular-eslint/directive-selector': 'off',
+      '@angular-eslint/component-selector': 'off',
+    },
+  },
   // Reglas de fronteras arquitectónicas por capa (no-restricted-imports entre
   // application/ports/presentation/infraestructure): este boilerplate no
   // presupone arquitectura hexagonal (ver CLAUDE.md). Añádelas aquí, siguiendo

@@ -1,21 +1,27 @@
-import { CUSTOM_ELEMENTS_SCHEMA, ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
-import '@lucia/togglebuttons';
-import { luciaIndex, toggleOptions } from '../../lucia';
+import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
+import { HlmToggleGroupImports } from '@spartan-ng/helm/toggle-group';
 
 /**
- * Grupo de botones de selección única sobre `@lucia/togglebuttons` (design §5.5, §5.12).
- * El web component reparte el ancho de su host entre las opciones, así que el
- * host recibe un ancho acorde a las etiquetas y, si no cabe, hace scroll propio.
+ * Grupo de botones de selección única sobre el Toggle Group de spartan/ui (design §5.5, §5.12).
+ * Siempre hay una opción elegida. Si las opciones no caben, el grupo hace scroll propio.
  */
 @Component({
   selector: 'app-toggle-group',
+  imports: [HlmToggleGroupImports],
   template: `
-    <div class="scroll" role="group" [attr.aria-label]="label()">
-      <lucia--togglebuttons
-        [style.width.px]="width()"
-        [toogleOptions]="options()"
-        (callback)="selected.emit(index($event))"
-      ></lucia--togglebuttons>
+    <div class="scroll">
+      <div
+        hlmToggleGroup
+        variant="outline"
+        [nullable]="false"
+        [value]="value()"
+        [attr.aria-label]="label()"
+        (valueChange)="onValueChange($event)"
+      >
+        @for (text of labels(); track $index) {
+          <button hlmToggleGroupItem [value]="$index" [style.min-width.px]="optionWidth()">{{ text }}</button>
+        }
+      </div>
     </div>
   `,
   styles: `
@@ -27,22 +33,31 @@ import { luciaIndex, toggleOptions } from '../../lucia';
       max-width: 100%;
       overflow-x: auto;
     }
-    lucia--togglebuttons {
-      display: block;
+    button {
+      cursor: pointer;
+    }
+    button[aria-pressed='true'] {
+      background: var(--primary-tint);
+      color: var(--primary-text);
+    }
+    /* Hacia dentro: el contenedor con scroll recortaría el anillo de foco. */
+    button:focus-visible {
+      outline-offset: -2px;
     }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })
 export class ToggleGroup {
   readonly label = input.required<string>();
   readonly labels = input.required<readonly string[]>();
   readonly selectedIndex = input(0);
-  /** Ancho de cada opción: el de la etiqueta más larga del grupo a 15 px, con aire. */
+  /** Ancho mínimo de cada opción, para que queden parejas. */
   readonly optionWidth = input(96);
   readonly selected = output<number>();
 
-  protected readonly options = computed(() => toggleOptions(this.labels(), this.selectedIndex()));
-  protected readonly width = computed(() => this.labels().length * this.optionWidth());
-  protected readonly index = luciaIndex;
+  protected readonly value = computed(() => Math.max(0, this.selectedIndex()));
+
+  protected onValueChange(value: unknown): void {
+    if (typeof value === 'number') this.selected.emit(value);
+  }
 }

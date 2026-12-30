@@ -33,10 +33,10 @@
 
     <div class="evaluation__tags">
       <ul class="chips" aria-label="Etiquetas" data-testid="evaluation-tags">
-        @for (chip of chips(); track chip.text) {
+        @for (tag of tags(); track tag) {
           <li class="chip" data-testid="evaluation-tag">
-            <lucia--filterchip [filterChip]="chip"></lucia--filterchip>
-            <button type="button" class="chip__remove" [attr.aria-label]="'Quitar la Etiqueta ' + chip.text" (click)="removeTag(chip.text)">
+            <span hlmBadge variant="secondary">{{ tag }}</span>
+            <button type="button" class="chip__remove" [attr.aria-label]="'Quitar la Etiqueta ' + tag" (click)="removeTag(tag)">
               <span aria-hidden="true">✕</span>
             </button>
           </li>

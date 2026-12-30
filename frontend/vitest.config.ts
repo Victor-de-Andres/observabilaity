@@ -1,8 +1,18 @@
+import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vitest/config';
 import analog from '@analogjs/vite-plugin-angular';
 
 export default defineConfig({
   plugins: [analog()],
+  resolve: {
+    // Los mismos alias que `paths` en tsconfig.json.
+    alias: [
+      {
+        find: /^@spartan-ng\/helm\/(.+)$/,
+        replacement: fileURLToPath(new URL('./src/ui/$1/src/index.ts', import.meta.url)),
+      },
+    ],
+  },
   test: {
     globals: true,
     environment: 'jsdom',

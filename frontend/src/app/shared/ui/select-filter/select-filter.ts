@@ -1,9 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
 
 /**
- * Filtro desplegable nativo. `@lucia/select` 0.3.1 depende de una fuente de
- * iconos que no viene en su tarball y fija el fondo de sus opciones en blanco
- * dentro del shadow DOM, sin forma de aplicar el tema oscuro (spec/design.md §9).
+ * Filtro desplegable nativo: el navegador aporta teclado, móvil y tema (spec/design.md §9).
  */
 @Component({
   selector: 'app-select-filter',

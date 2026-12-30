@@ -125,11 +125,9 @@ describe('AC-09, AC-17: EventList', () => {
 
       expect(rows(harness)).toHaveLength(1);
       expect(text(harness.routeNativeElement!.querySelector('[data-testid="event-count"]'))).toContain('Eventos: 1 / 6');
-      const options = (harness.routeNativeElement!.querySelector('[data-testid="category-filter"] lucia--togglebuttons') as unknown as {
-        toogleOptions: { defaultSelectedOption: number; options: Array<{ text: string }> };
-      }).toogleOptions;
-      expect(options.options.at(-1)!.text).toBe('Avisos');
-      expect(options.defaultSelectedOption).toBe(options.options.length - 1);
+      const last = [...harness.routeNativeElement!.querySelectorAll('[data-testid="category-filter"] button')].at(-1)!;
+      expect(text(last)).toBe('Avisos');
+      expect(last.getAttribute('aria-pressed')).toBe('true');
     });
 
     it('sin coincidencias ofrece limpiar los filtros', async () => {
@@ -280,9 +278,7 @@ describe('AC-110: filtros de Proyecto, Sesión y periodo', () => {
     await harness.fixture.whenStable();
     expect(TestBed.inject(Router).url).toBe(`/eventos?sesion=${S2}`);
 
-    (harness.routeNativeElement!.querySelector('[data-testid="period-filter"] lucia--togglebuttons') as HTMLElement).dispatchEvent(
-      new CustomEvent('callback', { detail: { value: 2 } }),
-    );
+    harness.routeNativeElement!.querySelectorAll<HTMLButtonElement>('[data-testid="period-filter"] button')[2]!.click();
     await harness.fixture.whenStable();
     expect(TestBed.inject(Router).url).toContain('periodo=7d');
     expect(filters.at(-1)).toMatchObject({ sessionId: S2, windowMs: 7 * 24 * 3_600_000 });

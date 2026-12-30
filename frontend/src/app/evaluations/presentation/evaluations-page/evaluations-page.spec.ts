@@ -122,10 +122,10 @@ describe('AC-58: EvaluationsPage', () => {
   it('el periodo se elige con botones y "Todo" no ensucia la URL', async () => {
     const harness = await render();
     const router = TestBed.inject(Router);
-    el(harness).querySelector('[data-testid="range-filter"] lucia--togglebuttons')!.dispatchEvent(new CustomEvent('callback', { detail: { value: 3 } }));
+    el(harness).querySelectorAll<HTMLButtonElement>('[data-testid="range-filter"] button')[3]!.click();
     await harness.fixture.whenStable();
     expect(router.url).toBe('/evaluaciones?periodo=30d');
-    el(harness).querySelector('[data-testid="range-filter"] lucia--togglebuttons')!.dispatchEvent(new CustomEvent('callback', { detail: { value: 4 } }));
+    el(harness).querySelectorAll<HTMLButtonElement>('[data-testid="range-filter"] button')[4]!.click();
     await harness.fixture.whenStable();
     expect(router.url).toBe('/evaluaciones');
   });

@@ -90,7 +90,7 @@ test.describe('AC-39: fichas que abren su desglose', () => {
     await expect(page.getByTestId('breakdown-modal')).toHaveCount(0);
 
     await card.click();
-    await page.getByTestId('breakdown-close').locator('lucia--button').click();
+    await page.getByTestId('breakdown-close').getByRole('button', { name: 'Cerrar' }).click();
     await expect(page.getByTestId('breakdown-modal')).toHaveCount(0);
   });
 

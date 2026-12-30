@@ -5,7 +5,7 @@
 En `/agentes/<tipo>`, con el periodo y el Proyecto de la URL:
 - **cabecera**: el Tipo, sus Proyectos y quién lo lanza ("Agente principal" o el Tipo del lanzador, con cuántos Lanzamientos);
 - **fichas**: Lanzamientos, en marcha, duración mediana / p95, Coste estimado total y por Lanzamiento, y primer / segundo plano;
-- **gráfico**: Lanzamientos por día local, con barras verticales `@lucia/element-bars`, legible en tema claro y oscuro;
+- **gráfico**: Lanzamientos por día local, con barras verticales (Chart de spartan/ui, ADR-0014), legible en tema claro y oscuro;
 - **tablas** de herramientas (llamadas, con error, Bloqueos), skills (invocaciones), Servidores MCP (llamadas, con error) y Ejecuciones de tests (pasan / fallan);
 - **Lanzamientos**: hora, Sesión, Tarea, estado con texto (Terminado / Sin respuesta / En marcha), plano, duración, herramientas con error, Bloqueos, modelo, coste y respuesta resumida. Cada uno enlaza a `/sesiones/<id>?pestana=subagentes&subagente=<id>`;
 - un Tipo sin Lanzamientos en el periodo lo dice y ofrece volver a `/agentes`.

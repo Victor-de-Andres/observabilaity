@@ -33,7 +33,7 @@ describe('AC-57: EvaluationControls', () => {
   const tagInput = (f: ComponentFixture<unknown>) => el(f).querySelector<HTMLInputElement>('[data-testid="tag-input"]')!;
   const noteField = (f: ComponentFixture<unknown>) => el(f).querySelector<HTMLTextAreaElement>('[data-testid="evaluation-note"]')!;
   const status = (f: ComponentFixture<unknown>) => text(el(f).querySelector('[data-testid="evaluation-status"]'));
-  const chips = (f: ComponentFixture<unknown>) => [...el(f).querySelectorAll('[data-testid="evaluation-tag"] lucia--filterchip')].map((c) => (c as unknown as { filterChip: { text: string } }).filterChip.text);
+  const chips = (f: ComponentFixture<unknown>) => [...el(f).querySelectorAll('[data-testid="evaluation-tag"] [data-slot="badge"]')].map((c) => text(c));
 
   async function type(fixture: ComponentFixture<unknown>, field: HTMLInputElement | HTMLTextAreaElement, value: string) {
     field.value = value;

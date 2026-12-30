@@ -1,0 +1,74 @@
+/*
+ * Tailwind solo para los componentes de spartan/ui (`src/ui`). El resto de la app usa SCSS con los
+ * tokens de `styles.scss`, así que aquí no se importa el preflight, que cambiaría todo el HTML nativo,
+ * y las utilidades se buscan solo en `src/ui`: clases propias como `.overline` chocarían con las suyas.
+ */
+@layer theme, base, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities) source(none);
+@import '@spartan-ng/brain/hlm-tailwind-preset.css';
+@source './ui';
+
+/* Mismo criterio de tema que `styles.scss`: `data-theme` o, sin él, el del sistema. */
+@custom-variant dark {
+  &:where([data-theme='dark'] *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme='light']) *) {
+      @slot;
+    }
+  }
+}
+
+/* Radios del design system (specs/design.md §7). El espaciado va en px: aquí 1rem son 14 px. */
+@theme inline {
+  --spacing: 4px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+}
+
+/* Variables de shadcn/ui resueltas con los tokens de Observabilaity. `--primary` y `--border` ya existen. */
+:root {
+  --radius: 8px;
+  --background: var(--bg-canvas);
+  --foreground: var(--text-primary);
+  --card: var(--bg-panel);
+  --card-foreground: var(--text-primary);
+  --popover: var(--bg-overlay);
+  --popover-foreground: var(--text-primary);
+  --primary-foreground: var(--on-primary);
+  --secondary: var(--bg-muted);
+  --secondary-foreground: var(--text-primary);
+  --muted: var(--bg-muted);
+  --muted-foreground: var(--text-muted);
+  --accent: var(--bg-muted);
+  --accent-foreground: var(--text-primary);
+  --destructive: var(--error-text);
+  --input: var(--border-strong);
+  --ring: var(--primary);
+  --chart-1: var(--series-1);
+  --chart-2: var(--series-2);
+  --chart-3: var(--series-3);
+  --chart-4: var(--series-4);
+  --chart-5: var(--series-5);
+}
+
+/* Lo que los componentes esperan del preflight, acotado a ellos. */
+@layer base {
+  [data-slot],
+  [data-slot]::before,
+  [data-slot]::after {
+    margin: 0;
+    padding: 0;
+    border: 0 solid var(--border);
+  }
+
+  button[data-slot] {
+    background: transparent;
+    color: inherit;
+    font: inherit;
+  }
+}
