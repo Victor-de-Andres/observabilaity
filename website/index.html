@@ -221,14 +221,14 @@
 <div class="w-10 h-10 rounded-full bg-tertiary/10 text-tertiary flex items-center justify-center shrink-0 font-bold font-code-sm">2</div>
 <div>
 <div class="font-label-md text-label-md font-bold text-on-surface" data-i18n="architecture.node_js_collector_sqlite_wal">Backend Node.js + SQLite (better-sqlite3)</div>
-<p class="font-body-sm text-body-sm text-on-surface-variant mt-space-2xs" data-i18n="architecture.ultra_fast_event_ingestion_into">Fastify persiste los Eventos en SQLite, completa tokens, coste y Subagentes leyendo en solo lectura los Transcripts de ~/.claude, y los difunde por WebSocket. Nada sale de tu equipo.</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-space-2xs" data-i18n="architecture.ultra_fast_event_ingestion_into">Fastify persiste los Eventos en SQLite, completa tokens, coste y Subagentes leyendo en solo lectura los Transcripts de ~/.claude, y los difunde por WebSocket. Nada sale de tu equipo salvo que actives la exportación OTLP.</p>
 </div>
 </div>
 <div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex items-start gap-space-md">
 <div class="w-10 h-10 rounded-full bg-secondary/10 text-secondary flex items-center justify-center shrink-0 font-bold font-code-sm">3</div>
 <div>
 <div class="font-label-md text-label-md font-bold text-on-surface" data-i18n="architecture.angular_spa_signals_core_native">Dashboard Angular + WebSocket</div>
-<p class="font-body-sm text-body-sm text-on-surface-variant mt-space-2xs" data-i18n="architecture.cockpit_ui_powered_by_angular">Board, Agentes, Subagentes, Skills, MCP, Tests, Bloqueos, Seguridad, Evaluaciones y Presupuestos, en vivo. La exportación OTLP es opcional.</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-space-2xs" data-i18n="architecture.cockpit_ui_powered_by_angular">Board, Agentes, Subagentes, Skills, MCP, Tests, Bloqueos, Seguridad, Evaluaciones y Presupuestos, en vivo. Descarga una Sesión en JSON o los Eventos filtrados en JSONL. La exportación OTLP es opcional.</p>
 </div>
 </div></div>
 </div>
@@ -243,13 +243,13 @@
 <span class="font-code-sm text-code-sm text-primary tracking-wider uppercase font-semibold" data-i18n="metrics.eyebrow">ÚLTIMAS 24 H · BOARD</span>
 <h2 class="font-headline-xl text-headline-xl text-on-surface mt-space-xs" data-i18n="metrics.real_time_telemetry_last_24">Métricas del Board de un vistazo</h2>
 </div>
-<p class="font-body-md text-body-md text-on-surface-variant max-w-md" data-i18n="metrics.desc">Sesiones trabajando y en pausa, tokens de entrada y salida, eficiencia de la caché, coste estimado y lo que queda de la cuota de tu suscripción de Claude (ventana de 5 h y semanal).</p>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md" data-i18n="metrics.desc">Sesiones trabajando y en pausa, tokens de entrada y salida, eficiencia de la caché, coste estimado y lo que has consumido de la cuota de tu suscripción de Claude (ventana de 5 h y semanal).</p>
 </div>
 
 <figure class="flex flex-col gap-space-sm">
 <div class="rounded-xl overflow-hidden border border-outline-variant shadow-sm bg-surface-container-lowest">
-<img alt="Métricas del Board de Observabilaity: Sesiones trabajando y en pausa, tokens, caché, coste estimado y uso de la suscripción" class="shot-light block w-full h-auto" height="260" loading="lazy" src="assets/img/app-metrics-light.png" width="1160">
-<img alt="Métricas del Board de Observabilaity: Sesiones trabajando y en pausa, tokens, caché, coste estimado y uso de la suscripción" class="shot-dark w-full h-auto" height="260" loading="lazy" src="assets/img/app-metrics-dark.png" width="1160">
+<img alt="Métricas del Board de Observabilaity: Sesiones trabajando y en pausa, tokens, caché, coste estimado y uso de la suscripción" class="shot-light block w-full h-auto" height="240" loading="lazy" src="assets/img/app-metrics-light.png" width="1160">
+<img alt="Métricas del Board de Observabilaity: Sesiones trabajando y en pausa, tokens, caché, coste estimado y uso de la suscripción" class="shot-dark w-full h-auto" height="240" loading="lazy" src="assets/img/app-metrics-dark.png" width="1160">
 </div>
 <figcaption class="font-body-md text-body-md text-on-surface-variant" data-i18n="metrics.shot_metrics">Métricas de las últimas 24 h y uso de la suscripción. Captura con datos simulados.</figcaption>
 </figure>
@@ -296,7 +296,7 @@
 <div class="bg-surface-container-lowest p-space-xl rounded-xl shadow-sm flex flex-col gap-space-md relative overflow-hidden">
 <div class="flex items-center justify-between">
 <span class="font-headline-sm text-headline-sm text-primary font-bold" data-i18n="roadmap.phase_1_mvp_v0_9">Fase 1 · MVP</span>
-<span class="px-space-sm py-space-2xs bg-surface-container text-tertiary font-code-sm text-code-sm rounded-full font-bold" data-i18n="roadmap.current_mvp">EN DESARROLLO</span>
+<span class="px-space-sm py-space-2xs bg-surface-container text-tertiary font-code-sm text-code-sm rounded-full font-bold" data-i18n="roadmap.current_mvp">ENTREGADA</span>
 </div>
 <p class="font-body-md text-body-md text-on-surface-variant" data-i18n="roadmap.foundational_local_observability_standardized_multi">Observabilidad local fundacional, esquema de Eventos normalizado, observador de Subagentes y métricas de caché.</p>
 <ul class="flex flex-col gap-space-sm font-body-sm text-body-sm text-on-surface pt-space-xs">
@@ -327,6 +327,10 @@
 <li class="flex items-center gap-space-sm">
 <span class="material-symbols-outlined text-tertiary text-[18px]">check_circle</span>
 <span class="" data-i18n="roadmap.waiting_and_subscription">Alerta visual y sonora de Sesiones que esperan y uso de la suscripción</span>
+</li>
+<li class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-tertiary text-[18px]">check_circle</span>
+<span class="" data-i18n="roadmap.session_event_downloads">Descarga de Sesiones (JSON) y de Eventos (JSONL) desde el dashboard</span>
 </li>
 </ul>
 </div>
@@ -472,7 +476,7 @@
 </div>
 <ol class="w-full max-w-xl flex flex-col gap-space-sm text-left font-body-md text-body-md text-on-primary/90">
 <li class="flex items-start gap-space-sm"><span class="font-code-sm font-bold shrink-0">1</span><span data-i18n="docs.step1">Clona el repo y ejecuta docker compose up: backend en 127.0.0.1:4000 y dashboard en 127.0.0.1:4200.</span></li>
-<li class="flex items-start gap-space-sm"><span class="font-code-sm font-bold shrink-0">2</span><span data-i18n="docs.step2">Registra el hook send_event.mjs en el settings.json del proyecto que quieras observar.</span></li>
+<li class="flex items-start gap-space-sm"><span class="font-code-sm font-bold shrink-0">2</span><span data-i18n="docs.step2">Registra el hook send_event.mjs en el settings.json del proyecto que quieras observar. Para ver la cuota de tu suscripción, configura también statusline.mjs como statusLine (guía del adaptador).</span></li>
 <li class="flex items-start gap-space-sm"><span class="font-code-sm font-bold shrink-0">3</span><span data-i18n="docs.step3">Abre el dashboard: el indicador debe decir «En vivo» y tus Sesiones aparecen al enviar un prompt.</span></li>
 </ol>
 <div class="flex flex-wrap items-center justify-center gap-space-md mt-space-sm">

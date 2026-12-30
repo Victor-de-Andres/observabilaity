@@ -1,6 +1,6 @@
 # MVP (Fase 1) — Decisiones
 
-Decisiones tomadas en el grilling sobre `spec/roadmap.md` §1. Vocabulario en `CONTEXT.md`; decisiones de arquitectura en `docs/adr/`.
+Decisiones tomadas en el grilling sobre `specs/roadmap.md` §1. Vocabulario en `CONTEXT.md`; decisiones de arquitectura en `docs/adr/`.
 
 ## Stack y entorno
 
@@ -18,7 +18,7 @@ Decisiones tomadas en el grilling sobre `spec/roadmap.md` §1. Vocabulario en `C
 frontend/                 Angular
 backend/                  Node (ingesta HTTP + WS + SQLite)
 adapters/claude-code/     send_event.mjs + rules.json
-spec/                     roadmap, mvp, contratos
+specs/                    roadmap, mvp, contratos
 docker-configs/
 docs/adr/
 ```
@@ -37,12 +37,12 @@ docs/adr/
 
 ## Contratos
 
-- Contract-first: REST en `spec/api-spec.yaml` (OpenAPI, mock con Prism). El mensaje del WebSocket se documenta como schema dentro del mismo OpenAPI (sin AsyncAPI).
+- Contract-first: REST en `specs/api-spec.yaml` (OpenAPI, mock con Prism). El mensaje del WebSocket se documenta como schema dentro del mismo OpenAPI (sin AsyncAPI).
 
 ## Captura
 
 - Adaptador de Claude Code: script Node sin dependencias (`adapters/claude-code/send_event.mjs`) en la máquina del desarrollador.
-- Hooks capturados: `SessionStart`, `UserPromptSubmit`, `PreToolUse`, `PostToolUse`, `PostToolUseFailure`, `SubagentStart`, `SubagentStop`, `Stop`, `SessionEnd`.
+- Hooks capturados: `SessionStart`, `UserPromptSubmit`, `PreToolUse`, `PostToolUse`, `PostToolUseFailure`, `SubagentStart`, `SubagentStop`, `Stop`, `SessionEnd`, `Notification`, `PermissionRequest`.
 - Tipos de evento normalizados — ADR-0002:
 
   | Hook nativo | Tipo de evento |
@@ -200,7 +200,7 @@ El modelo no forma parte del Evento: se obtiene del Transcript.
 1b. Fichas de uso del periodo del board (inicialmente del día): Actividad de la Sesión (Trabajando / En pausa), Subagentes en marcha, Huérfanas, actividad, Uso de tokens y Coste estimado leídos de los Transcripts — AC-11, AC-12, AC-13; ADR-0005. **Hecha.**
 2. Board de Sesiones, filtros y Estados de la Sesión; lista de Eventos filtrable y expandible en `/eventos` — AC-14 a AC-17. **Hecha.**
 3. Panel de detalle de Sesión (modelo, tokens, % contexto, línea de tiempo, prompts, duraciones) — AC-18, AC-19. **Hecha.**
-3b. Tarea y actividad de cada Subagente (detalle y board) y orden estable del board — AC-15, AC-16, AC-23, AC-24.
+3b. Tarea y actividad de cada Subagente (detalle y board) y orden estable del board — AC-15, AC-16, AC-23, AC-24. **Hecha.**
 4. Reglas de bloqueo y visualización de Bloqueos — AC-20 a AC-22; ADR-0006. **Hecha.**
 5. Visor del Estado de los tests (unitarios y E2E) por Proyecto, en `/tests` — AC-25 a AC-28; ADR-0007. **Hecha.**
 6. Uso de skills: Invocaciones de skill en la pestaña *Skills* del detalle de Sesión y pantalla agregada en `/skills` — AC-29 a AC-32. **Hecha.**
@@ -215,6 +215,7 @@ El modelo no forma parte del Evento: se obtiene del Transcript.
 15. Presupuestos con aviso en la UI y parada del agente desde el hook; pantalla `/presupuestos` — AC-76 a AC-84; ADR-0010. **Hecha.**
 16. Alerta visual y sonora cuando una Sesión espera a la persona usuaria: Tipos de evento `session.notified` y `permission.requested`, Actividad *Esperando* (permiso, pregunta o inactividad), aviso en la cabecera, contador en el título, favicon y sonido — AC-85 a AC-99; ADR-0011. **Hecha.**
 17. Cierre de huecos del punto 1 del roadmap: filtros de Proyecto, Sesión y periodo en `/eventos`, board por Directorio, resumen de la salida de herramientas, columnas de `/mcp`, tokens y Sesiones en el perfil de agente, filtro de fuente en Avisos de inyección, sobrecoste de caché en rojo, lectura incremental del Transcript de Presupuestos y acciones en el aviso de presupuesto — AC-100 a AC-124. **Hecha.**
-18. Uso de la suscripción en el board (% pendiente de la ventana de 5 horas y de la semanal, y su reinicio, leído del `statusLine`) y retirada de la ficha Herramientas — AC-127 a AC-139; ADR-0012. **Hecha.**
+18. Uso de la suscripción en el board (% consumido de la ventana de 5 horas y de la semanal, y su reinicio, leído del `statusLine`) y retirada de la ficha Herramientas — AC-127 a AC-141; ADR-0012. **Hecha.**
+19. Descarga de Sesiones en JSON y de Eventos en JSONL desde la UI, con vista previa, contenido opt-in siempre enmascarado y tope de 50 000 Eventos — AC-142 a AC-149; ADR-0013. **Hecha.**
 
-Fuera del alcance entregado (quedan en `spec/design.md` para más adelante): árbol Proyectos → Sesiones en la barra lateral, búsqueda global `Ctrl/⌘ K`, plegado manual de la barra lateral, vista de tabla del board, zoom y tooltip enlazado de los carriles, scroll virtual y "N Eventos nuevos", rango de fechas con calendario y búsqueda en el payload.
+Fuera del alcance entregado (quedan en `specs/design.md` para más adelante): árbol Proyectos → Sesiones en la barra lateral, búsqueda global `Ctrl/⌘ K`, plegado manual de la barra lateral, vista de tabla del board, zoom y tooltip enlazado de los carriles, scroll virtual y "N Eventos nuevos", rango de fechas con calendario y búsqueda en el payload.

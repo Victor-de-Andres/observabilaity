@@ -322,7 +322,7 @@ El board enseña el Coste estimado (1.8), calculado con las Tarifas públicas de
   - **Semanal** (7 días): lo mismo.
   - Estado siempre con texto además del color: **Holgado**, **Cerca** (queda el 20 % o menos) o **Agotado** (queda 0).
 - **Sin suscripción no hay ficha.** Con API key, Bedrock o Vertex Claude Code no envía estos datos, y el board no enseña una ficha vacía ni un 0 %. Hay que decirlo en algún sitio (ayuda de la ficha o pantalla de configuración) para que la ausencia no parezca un fallo. Si el Harness tiene `ANTHROPIC_API_KEY`, esa clave tiene prioridad sobre la suscripción y tampoco habrá datos. Decisión (AC-140): como «sin suscripción» y «suscripción sin `statusLine` del Adaptador» son indistinguibles, en lugar de la ficha el board pinta una línea discreta «Uso de la suscripción: sin datos» con un desplegable que explica los dos casos; no hay ficha vacía ni 0 %.
-- **El dato es de la cuenta, no de la Sesión.** Todas las Sesiones de la misma persona comparten las dos ventanas, así que el board muestra la última lectura recibida de cualquier Sesión, con "actualizado hace N min". Una lectura cuyo reinicio ya pasó no se sigue mostrando como vigente: la ficha lo dice ("ventana reiniciada, pendiente de nueva lectura") en lugar de enseñar el 0 % antiguo.
+- **El dato es de la cuenta, no de la Sesión.** Todas las Sesiones de la misma persona comparten las dos ventanas, así que el board muestra la última lectura recibida de cualquier Sesión (decisión posterior: sin "actualizado hace N min" en la ficha). Una lectura cuyo reinicio ya pasó no se sigue mostrando como vigente: la ficha lo dice ("ventana reiniciada, pendiente de nueva lectura") en lugar de enseñar el 0 % antiguo.
 - **Origen del dato: solo `statusLine`.** Los hooks que captura el Adaptador (§1.1) y los Transcripts (ADR-0003) no traen la cuota. El único canal oficial es el JSON que Claude Code pasa por stdin al comando de `statusLine` (`rate_limits.five_hour` y `rate_limits.seven_day`, cada uno con `used_percentage` y `resets_at` en epoch), y solo después de la primera respuesta de la API de la Sesión. Consecuencias de diseño, para el ADR que hay que escribir antes de implementar:
   - el Adaptador pasa a poder ejecutarse también como comando de `statusLine`. Como una persona solo tiene una `statusLine`, debe encadenarse con la que ya tuviera (ejecutarla, devolver su salida y enviar la lectura a Observabilaity en segundo plano), sin ralentizarla ni romperla (ADR-0004, §9);
   - la lectura no es un hecho de la Sesión sino de la cuenta, así que no encaja como Evento de Sesión: el ADR decide entre un Tipo de evento propio y un endpoint dedicado con su tabla en SQLite (como las Evaluaciones de 1.12);
@@ -337,10 +337,10 @@ El board enseña el Coste estimado (1.8), calculado con las Tarifas públicas de
 
 El 1.11 lleva las trazas a un colector externo, pero es opt-in por variables de entorno, solo envía los Turnos que terminan después de activarlo y no deja nada visible en el dashboard mientras está apagado. Quien quiere llevarse a un fichero una Sesión, o los Eventos que está viendo, no tiene ninguna opción en la interfaz. Decisiones en ADR-0013; el ADR-0008 no cambia.
 
-- **Botón «Exportar» en dos sitios**: en el detalle de una Sesión (descarga la Sesión) y en la pantalla Eventos (descarga los Eventos que pasan los filtros vigentes, con Proyecto, Sesión, rango y Tipo). No hay botón global de «exportar todo».
+- **Botones «Descargar Sesión» y «Descargar Eventos»**: en el detalle de una Sesión (descarga la Sesión) y en la pantalla Eventos (descarga los Eventos que pasan los filtros vigentes, con Proyecto, Sesión, rango y Tipo). No hay botón global de «exportar todo».
 - **Formatos**: la Sesión en **JSON** (metadatos, Turnos, Subagentes, Eventos, tokens, caché y Coste estimado); los Eventos en **JSONL**, una línea por Evento, como el Dataset de evaluación (1.12).
 - **Estructura por defecto, contenido con casilla**: sin marcar nada, el fichero lleva estructura, tiempos, Tipos de evento, nombres de herramienta, tokens, caché y coste. Los prompts, las respuestas y las entradas y salidas de herramientas solo van si se marca «Incluir contenido» en el diálogo, que dice qué contendrá el fichero. La casilla no se recuerda: hay que marcarla en cada descarga. El contenido sale siempre enmascarado (ADR-0009).
-- **Diálogo de exportación**: antes de descargar enseña cuántos Eventos incluirá y qué campos, con el aviso de que el fichero sale de Observabilaity y ya no tiene control posterior.
+- **Diálogo de descarga**: antes de descargar enseña cuántos Eventos incluirá y qué campos, con el aviso de que el fichero sale de Observabilaity y ya no tiene control posterior.
 - **Lo sirve el backend**: `GET /api/v1/sessions/{id}/export` y `GET /api/v1/events/export`, con `Content-Disposition: attachment`; el JSONL va en streaming. Con un tope de Eventos por descarga: si se supera, el fichero se trunca y lo dice (en el diálogo y en el propio fichero), con cuántos quedan fuera.
 - **No cambia nada al descargar**: no marca Turnos como exportados ni guarda estado; es independiente de la Exportación OTLP.
 - **Datos**: reutiliza los repositorios de lectura de Sesiones y Eventos; el contrato (`specs/api-spec.yaml`) y el mock (`mock-server/lib/mock-api.mjs`) se cambian a la vez.
@@ -719,12 +719,11 @@ El coste solo tiene sentido frente a lo que se obtuvo:
 
 ## 10. Próximos pasos concretos
 
-Hecho (ver `mvp-fase1.md`): esquema de Evento, ingesta + SQLite + WebSocket, board, detalle de Sesión, Bloqueos, Estado de los tests y uso de skills.
+Hecho (ver `mvp-fase1.md`): la Fase 1 completa, puntos 1.1 a 1.18. `PreCompact` queda para 1A.3. Pendiente de verificar con un payload real: el esquema de `rate_limits` (1.17).
 
-1. Cerrar la Fase 1: rebanada 3b y los puntos 1.11 a 1.17 (exportación OTLP, evaluación humana, enmascarado y Avisos de inyección, caché de prompts, presupuestos, alerta de Sesiones que esperan y uso de la suscripción). 1.16 (Sesiones que esperan) está hecha; `PreCompact` queda para 1A.3.
-2. Atención requerida (1A.1): bandeja, notificaciones del sistema y métrica de fricción sobre la Actividad *Esperando* de 1.16.
-3. Importación del historial previo (1A.8) y salud de la ingesta (1A.7), para que los datos estén completos y sean fiables.
-4. Cambios de código por Sesión (1A.2) y detección de fricción (1A.4).
-5. Decidir en un ADR el acceso a la configuración de cada Directorio (2.0) antes de empezar la Fase 2; lo necesitan también las políticas en el repo (3.1).
-6. Empaquetar el Adaptador como plugin instalable vía marketplace.
-7. Iterar hacia la Fase 2 según qué falte más en el flujo diario.
+1. Atención requerida (1A.1): bandeja, notificaciones del sistema y métrica de fricción sobre la Actividad *Esperando* de 1.16.
+2. Importación del historial previo (1A.8) y salud de la ingesta (1A.7), para que los datos estén completos y sean fiables.
+3. Cambios de código por Sesión (1A.2) y detección de fricción (1A.4).
+4. Decidir en un ADR el acceso a la configuración de cada Directorio (2.0) antes de empezar la Fase 2; lo necesitan también las políticas en el repo (3.1).
+5. Empaquetar el Adaptador como plugin instalable vía marketplace.
+6. Iterar hacia la Fase 2 según qué falte más en el flujo diario.

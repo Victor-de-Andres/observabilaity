@@ -2,9 +2,9 @@
 
 Observabilidad de agentes de código: Claude Code primero, otros Harness después. Captura los hooks, los persiste y los muestra en vivo en un dashboard web (escritorio primero, adaptable a pantallas pequeñas).
 
-- Qué se construye y en qué orden: [`spec/roadmap.md`](spec/roadmap.md) y [`spec/mvp-fase1.md`](spec/mvp-fase1.md).
+- Qué se construye y en qué orden: [`specs/roadmap.md`](specs/roadmap.md) y [`specs/mvp-fase1.md`](specs/mvp-fase1.md).
 - Vocabulario del dominio: [`CONTEXT.md`](CONTEXT.md). Decisiones de arquitectura: [`docs/adr/`](docs/adr/).
-- Contrato de la API: [`spec/api-spec.yaml`](spec/api-spec.yaml). Criterios de aceptación: [`specs/ac/`](specs/ac/).
+- Contrato de la API: [`specs/api-spec.yaml`](specs/api-spec.yaml). Criterios de aceptación: [`specs/ac/`](specs/ac/).
 
 ```
 hook (tu máquina) → HTTP POST → backend (Docker) → SQLite → WebSocket → dashboard
@@ -27,7 +27,9 @@ El grupo *Observar* de la barra lateral va de lo más general a lo más detallad
 | **Evaluaciones** (`/evaluaciones`) | Tu Puntuación, Etiquetas y Notas sobre Sesiones, Turnos y Subagentes, y su exportación en JSONL como dataset de evals |
 | **Eventos** (`/eventos`) | Lista cruda de Eventos, en vivo |
 
-El grupo *Configurar* tiene **Presupuestos** (`/presupuestos`): límites de Coste estimado por Sesión, por Proyecto y día o globales del día, con aviso en la cabecera y, si lo eliges, parada del agente desde el hook (ADR-0010). El board suma la ficha **Caché** (tasa de acierto y ahorro neto) y la barra lateral avisa cuando se están exportando trazas OTLP (ver más abajo).
+El grupo *Configurar* tiene **Presupuestos** (`/presupuestos`): límites de Coste estimado por Sesión, por Proyecto y día o globales del día, con aviso en la cabecera y, si lo eliges, parada del agente desde el hook (ADR-0010). El board suma la ficha **Caché** (tasa de acierto y ahorro neto) y, con una suscripción de Claude, lo consumido de la ventana de 5 horas y de la semanal; la barra lateral avisa cuando se están exportando trazas OTLP (ver más abajo).
+
+Desde el detalle de una Sesión se descarga la Sesión en JSON, y desde Eventos los que pasan los filtros en JSONL. El contenido de prompts y herramientas solo va si se marca, y siempre enmascarado (ADR-0013).
 
 Parte de los datos no viaja en los hooks: tokens, coste, modelo, Subagentes y skills se completan leyendo los Transcripts de `~/.claude` al consultar.
 
@@ -39,7 +41,7 @@ Parte de los datos no viaja en los hooks: tokens, coste, modelo, Subagentes y sk
 | `backend/` | Node.js + TypeScript + Fastify + SQLite (`better-sqlite3`) | `127.0.0.1:4000` (`BACKEND_PORT`), WebSocket en `/ws` |
 | `adapters/claude-code/` | Script Node sin dependencias, corre en tu máquina | — |
 | `mock-server/` | Mock de la API + WebSocket y simulador de Sesiones ([detalles](mock-server/README.md)) | `127.0.0.1:4001` (`MOCK_PORT`) |
-| `spec/api-spec.yaml` | OpenAPI; mock estático con Prism (`--profile prism`) | `127.0.0.1:4010` |
+| `specs/api-spec.yaml` | OpenAPI; mock estático con Prism (`--profile prism`) | `127.0.0.1:4010` |
 
 ## Arranque
 
@@ -115,10 +117,14 @@ Añade (o fusiona con tu bloque `hooks` existente) lo siguiente, sustituyendo `<
     "SubagentStart":    [{ "hooks": [{ "type": "command", "command": "node <OBSERVABILAITY>/adapters/claude-code/send_event.mjs" }] }],
     "SubagentStop":     [{ "hooks": [{ "type": "command", "command": "node <OBSERVABILAITY>/adapters/claude-code/send_event.mjs" }] }],
     "Stop":             [{ "hooks": [{ "type": "command", "command": "node <OBSERVABILAITY>/adapters/claude-code/send_event.mjs" }] }],
-    "SessionEnd":       [{ "hooks": [{ "type": "command", "command": "node <OBSERVABILAITY>/adapters/claude-code/send_event.mjs" }] }]
+    "SessionEnd":       [{ "hooks": [{ "type": "command", "command": "node <OBSERVABILAITY>/adapters/claude-code/send_event.mjs" }] }],
+    "Notification":     [{ "hooks": [{ "type": "command", "command": "node <OBSERVABILAITY>/adapters/claude-code/send_event.mjs" }] }],
+    "PermissionRequest": [{ "matcher": "*", "hooks": [{ "type": "command", "command": "node <OBSERVABILAITY>/adapters/claude-code/send_event.mjs" }] }]
   }
 }
 ```
+
+`Notification` y `PermissionRequest` alimentan la alerta de Sesiones que esperan.
 
 Reinicia Claude Code (o ábrelo de nuevo en ese proyecto) para que cargue los hooks. Puedes revisar que están registrados con `/hooks` dentro de Claude Code.
 
@@ -141,6 +147,16 @@ El hook lee estas variables de entorno. Puedes fijarlas por proyecto con la clav
 | `OBSERVABILAITY_URL` | `http://127.0.0.1:4000` | Backend de Observabilaity; cámbialo si arrancaste con otro `BACKEND_PORT` |
 | `OBSERVABILAITY_RULES` | `rules.json` junto a `send_event.mjs` | Fichero de configuración de las Reglas de bloqueo |
 | `OBSERVABILAITY_DEBUG` | — | Si tiene valor, los errores de envío y de las reglas se escriben en stderr |
+
+Para ver el **uso de la suscripción** (Pro o Max) en el board hace falta además registrar el Adaptador como `statusLine`, porque los hooks no traen ese dato:
+
+```json
+{
+  "statusLine": { "type": "command", "command": "node <OBSERVABILAITY>/adapters/claude-code/statusline.mjs" }
+}
+```
+
+Si ya tienes una `statusLine`, encadénala como explica el [README del Adaptador](adapters/claude-code/README.md#uso-de-la-suscripción-statuslinemjs).
 
 ### 4. Comprobar que funciona
 

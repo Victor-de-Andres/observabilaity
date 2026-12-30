@@ -103,7 +103,7 @@ services:
     ports:
       - "127.0.0.1:4010:4010"
     volumes:
-      - ./spec/api-spec.yaml:/tmp/api-spec.yaml:ro
+      - ./specs/api-spec.yaml:/tmp/api-spec.yaml:ro
     command: ["mock", "-h", "0.0.0.0", "-d", "/tmp/api-spec.yaml"]
     networks:
       - observabilaity-net
